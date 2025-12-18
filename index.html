@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Access Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #020617;
+      padding: 30px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    button, input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    input {
+      background: #020617;
+      color: white;
+      border: 1px solid #334155;
+    }
+
+    .error {
+      color: #ef4444;
+      margin-top: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Welcome</h1>
+
+    <!-- Public document button -->
+    <button onclick="openPublicDoc()">
+      Click
+    </button>
+
+    <!-- Password field -->
+    <input type="text" id="codeInput" placeholder="Enter code">
+
+    <button onclick="checkCode()">
+      Go
+    </button>
+
+    <div class="error" id="errorMessage">
+      Incorrect code
+    </div>
+  </div>
+
+  <script>
+    function openPublicDoc() {
+      window.location.href =
+        "https://docs.google.com/document/d/1w7TQUxNTrgRI1lKErdssp6FnSpZ6mtlbAuLgBx3jgJo/edit?usp=sharing";
+    }
+
+    function checkCode() {
+      const code = document.getElementById("codeInput").value;
+      const error = document.getElementById("errorMessage");
+
+      if (code === "franklin") {
+        window.location.href =
+          "https://docs.google.com/document/d/1IaSbQA5kzkg6j_RXf-nU1lZhOz9As10A9-LCGoS1QUc/edit?usp=sharing";
+      } else {
+        error.style.display = "block";
+      }
+    }
+  </script>
+
+</body>
+</html>
